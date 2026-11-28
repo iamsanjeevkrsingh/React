@@ -15,13 +15,9 @@ function Products() {
   const totalPages = Math.max(1, Math.ceil(PRODUCTS.length / 50));
 
   useEffect(() => {
-    function loadPage() {
-      console.log("pagination", pagination);
-      const start = (pagination.page - 1) * 50;
-      setPageProducts(PRODUCTS.slice(start, start + 50));
-    }
-
-    loadPage();
+    console.log("pagination", pagination);
+    const start = (pagination.page - 1) * 50;
+    setPageProducts(PRODUCTS.slice(start, start + 50));
   }, [pagination]);
 
   function changeSearch(value) {
